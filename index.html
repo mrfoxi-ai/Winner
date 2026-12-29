@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Win or Win</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%2240%22%20height%3D%2240%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23ffc247%22/%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2028%2020%2046%2032%2020%22%20stroke%3D%22%23141033%22/%3E%3Cpath%20d%3D%22M32%2034%2042%2046%2054%2018%22%20stroke%3D%22%23fff%22/%3E%3C/g%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141033;--panel:#1f1a4a;--line:#3b3480;--text:#f4f1ff;--mute:#b3acdc;--gold:#ffc247;--yes:#3ddc97;--no:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#4a2a8a,transparent 70%),var(--ink) fixed;color:var(--text);font:15px/1.6 Manrope,system-ui,sans-serif}
+h1,h2,h3,nav b{font-family:Unbounded,system-ui,sans-serif;line-height:1.2}h3{font-size:16px;margin:6px 0 14px}h2{margin:40px 0 14px;font-size:22px}
+nav,main,footer{max-width:1080px;margin:auto;padding:18px}nav{display:flex;gap:20px;flex-wrap:wrap;align-items:center}nav b{margin-right:auto;font-size:21px;color:var(--gold)}
+a{color:var(--mute);text-decoration:none}a:hover{color:var(--text)}small{color:var(--mute)}p{overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px 28px 6px 28px;padding:22px;margin-bottom:18px;overflow-x:auto}
+a.card{display:flex;flex-direction:column;color:var(--text);margin:0;transition:transform .2s,border-color .2s}a.card:hover{transform:translateY(-4px);border-color:var(--gold)}a.card h3{flex:1}
+.duel{display:flex;gap:4px;margin:8px 0;font-weight:800}.duel span{padding:8px 12px;color:var(--ink);white-space:nowrap}
+.duel .y{background:var(--yes);border-radius:20px 3px 3px 20px}.duel .n{background:var(--no);border-radius:3px 20px 20px 3px;text-align:right}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:30px;align-items:center;padding:24px 0}.hero h1{font-size:clamp(34px,6vw,62px);margin:0 0 14px}.hero a.card{border-color:var(--gold);box-shadow:14px 14px 0 #ffc24726}
+.stats{display:flex;flex-wrap:wrap;gap:40px;border-block:1px solid var(--line);padding:16px 0}.stats b{display:block;font:600 22px Unbounded,sans-serif;color:var(--gold)}
+input,select{display:block;width:100%;padding:12px;margin:5px 0 12px;background:var(--ink);color:inherit;border:1px solid var(--line);border-radius:12px;font:inherit}
+button{background:var(--gold);color:var(--ink);border:0;border-radius:30px;padding:9px 18px;margin:3px;font:800 14px Manrope,sans-serif;cursor:pointer}button:hover{filter:brightness(1.1)}
+button.y{background:var(--yes)}button.n{background:var(--no)}span.y{color:var(--yes)}span.n{color:var(--no)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.warn{border-color:var(--gold)}footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);margin-top:40px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#menu{position:relative;display:inline-block;margin-left:14px}#menu summary{cursor:pointer;list-style:none;padding:8px 18px;border:1px solid var(--gold);border-radius:30px;font-weight:800}
+#menu div{position:absolute;right:0;top:48px;z-index:5;min-width:190px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column}#menu a{padding:9px 12px}
+.auth{max-width:420px;margin:24px auto}.auth button{margin:4px 0;width:100%}.auth button.alt{background:none;color:var(--gold)}
+.logo{display:flex;align-items:center;gap:10px}
+</style></head><body>
+<nav><b class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ffc247"/><g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 28 20 46 32 20" stroke="#141033"/><path d="M32 34 42 46 54 18" stroke="#fff"/></g></svg>Win or Win</b><span id="who"></span></nav>
+<main id="app"></main>
+<footer>Demo platform. All balances and prices are simulated. No blockchain transfers are made or verified.<details><summary>Terms</summary>For demonstration only. Demo tokens has no monetary value.</details><details><summary>Privacy</summary>Account data is stored in this browser and is not sent to a server. Fonts load from Google Fonts.</details></footer>
+<script>
+const KEY='demoMarketV1',M=1e6;
+const mk=(id,cat,title,p)=>({id,cat,title,p,status:'OPEN',end:'2027-12-31',vol:0});
+let db={users:[],deps:[],wds:[],tx:[],trades:[],log:[],set:{min:10,minW:10,maxW:10000,fee:0},markets:[
+mk(1,'Cryptocurrency','Will Bitcoin reach $150,000 in 2027?',.38),mk(2,'Cryptocurrency','Will Ethereum reach $10,000 in 2027?',.12),
+mk(3,'Politics','Will Donald Trump announce a major policy change in 2027?',.6),mk(4,'Sports','Will the Demo City football team win its next match?',.55),
+mk(5,'Technology','Will a humanoid robot go on sale to homes in 2027?',.47),mk(6,'Business','Will a major AI company go public in 2027?',.64)]};
+try{db=JSON.parse(localStorage.getItem(KEY))||db}catch(e){}
+let uid=null,q='';try{uid=sessionStorage.getItem(KEY)}catch(e){}
+const $=s=>document.querySelector(s),val=s=>$(s).value.trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const me=()=>db.users.find(u=>u.id===uid&&!u.off);
+const user=id=>db.users.find(u=>u.id===id);
+const fmt=v=>(v/M).toFixed(2)+' DEMO';
+const newId=p=>p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const fail=m=>{throw Error(m)};
+function units(s){if(!/^\d{1,8}(\.\d{1,6})?$/.test(s))fail('Enter a valid amount');const [a,b='']=s.split('.');const v=+a*M+ +b.padEnd(6,'0');return v>0?v:fail('Enter a valid amount')}
+const record=(u,type,amt)=>db.tx.unshift({u,type,amt,at:new Date().toLocaleString()});
+const admin=()=>me()?.admin||fail('Admins only');
+async function hash(s){if(!crypto.subtle)return btoa(unescape(encodeURIComponent(s)));return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].join('.')}
+function login(id){uid=id;try{sessionStorage.setItem(KEY,id||'')}catch(e){}}
+const price=(m,side)=>side==='YES'?m.p:+(1-m.p).toFixed(2);
+const sharesFor=(cost,p)=>{const fee=Math.ceil(cost*db.set.fee/100);return Math.floor((cost-fee)/p)};
+const open=m=>m.status==='OPEN'&&new Date(m.end+'T23:59:59')>new Date();
+
+let armed='';
+function toast(m){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');t.style.cssText='position:fixed;left:12px;right:12px;bottom:16px;z-index:20;background:#fff;color:#141033;padding:14px;border-radius:12px;font-weight:700;white-space:pre-line';document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(t.timer);t.timer=setTimeout(()=>t.hidden=true,6000)}
+function ask(m){if(armed!==m){armed=m;throw Error(m+'\nTap the same button again to confirm.')}armed=''}
+const act={
+ send(){admin();const u=user(val('#sid'));if(!u||u.admin)fail('No user with that ID');const a=units(val('#sa'));ask('Send '+fmt(a)+' to '+u.name+'?');u.bal+=a;record(u.id,'Sent by admin',a);db.log.unshift('Sent '+fmt(a)+' to '+u.id)},
+ mode(){signup=!signup},
+ cat(c){q=c||''},
+ async register(){const n=val('#u').toLowerCase(),p=$('#p').value;
+  if(!/^[a-z0-9_]{3,20}$/.test(n))fail('Username: 3-20 letters, numbers or _');
+  if(p.length<8||p!==$('#c').value)fail('Passwords must match and have 8+ characters');
+  if(db.users.some(u=>u.name===n))fail('Username taken');
+  const id=newId('ACC'),h=await hash(id+p);db.users.push({id,name:n,h,bal:0,res:0,pos:{},admin:n==='admin'});login(id);location.hash='home'},
+ async login(){const u=db.users.find(u=>u.name===val('#u').toLowerCase());
+  if(!u||u.off||u.h!==await hash(u.id+$('#p').value))fail('Wrong details or account suspended');login(u.id);location.hash='home'},
+ logout(){login(null);location.hash='home'},
+ deposit(){const a=units(val('#a'));if(a<db.set.min*M)fail('Minimum is '+db.set.min+' DEMO');db.deps.unshift({id:newId('DEP'),u:uid,a,s:'PENDING'})},
+ withdraw(){const u=me(),a=units(val('#a')),w=val('#w');
+  if(!/^0x[0-9a-fA-F]{40}$/.test(w))fail('Invalid wallet address');
+  if(a<db.set.minW*M||a>db.set.maxW*M)fail('Amount outside limits');if(a>u.bal)fail('Insufficient balance');
+  u.bal-=a;u.res+=a;db.wds.unshift({id:newId('WD'),u:uid,a,w,s:'PENDING'});record(uid,'Withdrawal reserved',-a)},
+ copy(){navigator.clipboard.writeText($('#addr').textContent).then(()=>toast('Copied. Demo only: do not send real funds.'),()=>toast('Copy failed. Press and hold the address to copy it.'))},
+ buy(id,side){const u=me()||fail('Log in to trade'),m=db.markets.find(m=>m.id==id),c=units(val('#a')),p=price(m,side),s=sharesFor(c,p);
+  if(!open(m))fail('Market closed');if(c>u.bal)fail('Insufficient balance');if(!s)fail('Amount too small');
+  ask(`Buy ${(s/M).toFixed(2)} ${side} shares\nCost: ${fmt(c)}\nPrice: ${p} (fee ${db.set.fee}%)\nPayout if right: ${fmt(s)}\nProfit if right: ${fmt(s-c)}`);
+  u.bal-=c;const k=id+':'+side,o=u.pos[k]||{s:0,c:0};u.pos[k]={s:o.s+s,c:o.c+c};m.vol+=c;db.trades.unshift({u:uid,m:m.id,side,c,s});record(uid,'Bought '+side,-c)},
+ review(kind,id,ok){admin();const r=db[kind].find(r=>r.id===id);if(r.s!=='PENDING')fail('Already reviewed');const u=user(r.u),yes=ok==='1';r.s=yes?'APPROVED':'REJECTED';
+  if(kind==='deps'){if(yes){u.bal+=r.a;record(u.id,'Deposit approved',r.a)}}
+  else{u.res-=r.a;if(!yes)u.bal+=r.a;record(u.id,yes?'Withdrawal approved':'Withdrawal refunded',yes?0:r.a)}
+  db.log.unshift(r.s+' '+r.id)},
+ suspend(id){admin();const u=user(id);if(u.admin)fail('Cannot suspend an admin');u.off=!u.off;db.log.unshift('Suspend toggle '+u.name)},
+ async reset(id){admin();const p=$('#np').value;if(p.length<8)fail('Type a new password (8+ characters) in the box above the users');user(id).h=await hash(id+p);db.log.unshift('Password reset '+id)},
+ create(){admin();const t=val('#mt'),p=+val('#mp'),end=val('#me');if(!t||!(p>=.01&&p<=.99)||!end)fail('Enter a title, a price from 0.01 to 0.99 and a date');db.markets.push({...mk(Date.now(),val('#mc')||'World News',t,+p.toFixed(2)),end});db.log.unshift('Created '+t)},
+ pause(id){admin();const m=db.markets.find(m=>m.id==id);m.status=m.status==='OPEN'?'PAUSED':'OPEN';db.log.unshift(m.status+' '+m.title)},
+ resolve(id,side){admin();const m=db.markets.find(m=>m.id==id);if(m.status==='RESOLVED')return;ask('Resolve "'+m.title+'" as '+side+'? This is final.');m.status='RESOLVED';m.win=side;
+  db.users.forEach(u=>{const w=u.pos[id+':'+side];if(w){u.bal+=w.s;record(u.id,'Payout',w.s)}});db.log.unshift('Resolved '+m.title+' '+side)},
+ settings(){admin();for(const k in db.set){const v=+val('#s_'+k);if(!(v>=0)||(k==='fee'&&v>=100))fail('Invalid setting');db.set[k]=v}}
+};
+const btn=(t,a,c='')=>`<button class="${c}" data-a="${a}">${t}</button>`;
+const field=(id,label,type='text',v='')=>`<label>${label}<input id="${id}" type="${type}" value="${esc(v)}"></label>`;
+const card=(t,b)=>`<div class="card"><h3>${t}</h3>${b||'<p>Nothing yet.</p>'}</div>`;
+let signup=false;
+const auth=()=>`<div class="card auth"><div style="text-align:center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ffc247"/><g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 28 20 46 32 20" stroke="#141033"/><path d="M32 34 42 46 54 18" stroke="#fff"/></g></svg></div><h2 style="margin-top:0">${signup?'Create your account':'Log in'}</h2>${field('u','Username')+field('p','Password','password')+(signup?field('c','Confirm password','password'):'')}${btn(signup?'Register':'Log in',signup?'register':'login')}${btn(signup?'I already have an account':'Create a new account','mode','alt')}${signup?'':'<p><small>Forgot your password? Ask the admin to reset it.</small></p>'}</div>`;
+function chart(m){let pts=[];for(let i=0;i<30;i++)pts.push(`${i*10},${100-100*Math.min(.99,Math.max(.01,m.p+Math.sin(i*.7+m.id)*.06*(29-i)/29))}`);return `<svg viewBox="0 0 290 100" width="100%" role="img" aria-label="Simulated YES price history"><polyline points="${pts.join(' ')}" fill="none" stroke="#4ade80" stroke-width="2"/></svg><small>Simulated price history</small>`}
+const tile=m=>{const y=Math.round(m.p*100);return `<a class="card" href="#m${m.id}"><small>${esc(m.cat)}, ${m.status.toLowerCase()} ${m.win||''}</small><h3>${esc(m.title)}</h3><div class="duel"><span class="y" style="flex:${y} 0 auto">Yes ${y}¢</span><span class="n" style="flex:${100-y} 0 auto">No ${100-y}¢</span></div><small>Volume ${fmt(m.vol)}, ends ${esc(m.end)}</small></a>`};
+function home(){const live=db.markets.filter(open),top=[...live].sort((a,b)=>b.vol-a.vol);
+return `<section class="hero"><div><h1>Pick a side. Watch it play out.</h1><p>Trade YES or NO on tomorrow's questions with demo tokens. A winning share pays 1 DEMO, a losing share pays nothing.</p></div>${top[0]?tile(top[0]):''}</section>
+<div class="stats"><div><b>${fmt(db.markets.reduce((a,m)=>a+m.vol,0))}</b>traded</div><div><b>${live.length}</b>open markets</div><div><b>${db.trades.length}</b>trades</div></div>
+${top.length>1?`<h2>Trending</h2><div class="grid">${top.slice(1,4).map(tile).join('')}</div>`:''}
+<h2>All markets</h2><p>${['',...new Set(db.markets.map(m=>m.cat))].map(c=>btn(esc(c||'All'),'cat|'+esc(c))).join('')}</p><input id="q" aria-label="Search markets" placeholder="Search markets or categories" value="${esc(q)}"><div class="grid" id="list">${tiles()}</div>
+<h2>How it works</h2><div class="grid">${[['1. Get demo tokens','Request a deposit and wait for admin approval.'],['2. Take a side','Buy YES or NO at the listed price.'],['3. See the result','An admin resolves the market and winning shares are paid.']].map(([t,d])=>`<div class="card"><h3>${t}</h3>${d}</div>`).join('')}</div>`}
+const tiles=()=>db.markets.filter(m=>(m.title+m.cat).toLowerCase().includes(q.toLowerCase())).map(tile).join('')||'<p>No markets match.</p>';
+const reqs=(kind,list,adm)=>list.map(r=>`<p>${esc(user(r.u).name)} | ${fmt(r.a)} | ${r.s}<br><small>${r.id} ${esc(r.w||'')}</small> ${adm&&r.s==='PENDING'?btn('Approve',`review|${kind}|${r.id}|1`,'y')+btn('Reject',`review|${kind}|${r.id}|0`,'n'):''}</p>`).join('');
+
+function render(){
+ const u=me(),h=location.hash.slice(1)||'home';let out;
+ $('#who').innerHTML=u?`${esc(u.name)}: ${fmt(u.bal)}<details id="menu"><summary>☰ Menu</summary><div><a href="#home">Markets</a><a href="#account">Dashboard</a><a href="#deposit">Deposit</a><a href="#withdraw">Withdraw</a>${u.admin?'<a href="#admin">Admin panel</a>':''}${btn('Log out','logout')}</div></details>`:'';
+ if(!u){$('#app').innerHTML=auth();return}
+ if(h==='home')out=home();
+ else if(h[0]==='m'){const m=db.markets.find(m=>'m'+m.id===h);out=m?tile(m)+card('YES price',chart(m))+card('Trade',open(m)?field('a','Amount (DEMO)','text','10')+`<p>Estimated shares for this amount are shown before you confirm.</p>`+btn('Buy YES',`buy|${m.id}|YES`,'y')+btn('Buy NO',`buy|${m.id}|NO`,'n'):'<p>Trading is closed.</p>'):'Market not found'}
+ else if(h==='deposit')out=`<div class="card warn"><b>Demo only. Do not send real funds to this address.</b><p id="addr">0x52292c181462F17Ca659E6243B83ceB3c402024d</p>${btn('Copy address','copy')}</div>`+card('Request a demo deposit',`<p>Minimum ${db.set.min} DEMO. Your balance changes after admin approval.</p>`+field('a','Amount')+btn('Request deposit','deposit'))+card('Deposit history',reqs('deps',db.deps.filter(d=>d.u===uid)));
+ else if(h==='withdraw')out=card('Request a demo withdrawal',field('a','Amount')+field('w','Receiving wallet address')+btn('Request withdrawal','withdraw'))+card('Withdrawal history',reqs('wds',db.wds.filter(d=>d.u===uid)));
+ else if(h==='account'){let value=0,cost=0;const pos=Object.entries(u.pos).map(([k,p])=>{const [id,side]=k.split(':'),m=db.markets.find(m=>m.id==id);let v=0;if(m.status!=='RESOLVED'){v=Math.floor(p.s*price(m,side));value+=v;cost+=p.c}return `<p>${esc(m.title)}<br>${side}: ${(p.s/M).toFixed(2)} shares | cost ${fmt(p.c)} | ${m.status==='RESOLVED'?(m.win===side?'won '+fmt(p.s):'lost'):'value '+fmt(v)+' | pays '+fmt(p.s)+' if right'}</p>`}).join('');
+  const sum=a=>fmt(a.filter(r=>r.u===uid&&r.s==='APPROVED').reduce((t,r)=>t+r.a,0));
+  out=card('Account '+u.id,`<p>Available ${fmt(u.bal)}<br>Reserved ${fmt(u.res)}<br>Portfolio total ${fmt(u.bal+u.res+value)}<br>Open profit/loss ${fmt(value-cost)}<br>Deposits ${sum(db.deps)} | Withdrawals ${sum(db.wds)}<br>Trading volume ${fmt(db.trades.filter(t=>t.u===uid).reduce((a,t)=>a+t.c,0))}</p>`)+card('Positions',pos)+card('Transaction history',db.tx.filter(t=>t.u===uid).map(t=>`<p>${t.at} | ${t.type} | ${fmt(t.amt)}</p>`).join(''))}
+ else if(h==='admin'&&u.admin)out=card('Send tokens to a user',field('sid','User ID')+field('sa','Amount')+btn('Send','send'))+card('Overview',`<p>Users ${db.users.length} | Balances ${fmt(db.users.reduce((a,u)=>a+u.bal+u.res,0))} | Pending deposits ${db.deps.filter(d=>d.s==='PENDING').length} | Pending withdrawals ${db.wds.filter(d=>d.s==='PENDING').length} | Trades ${db.trades.length} | Active markets ${db.markets.filter(open).length}</p>`)+card('Deposits',reqs('deps',db.deps,1))+card('Withdrawals',reqs('wds',db.wds,1))+card('Users',field('np','New password (for Reset password)')+db.users.map(x=>`<p>${esc(x.name)} (ID: ${x.id}) | ${fmt(x.bal)} ${x.off?'(suspended)':''} ${btn('Suspend / activate','suspend|'+x.id)}${btn('Reset password','reset|'+x.id)}</p>`).join(''))+card('Markets',db.markets.map(m=>`<p>${esc(m.title)} (${m.status}) ${m.status==='RESOLVED'?m.win:btn('Pause / resume','pause|'+m.id)+btn('Resolve YES',`resolve|${m.id}|YES`,'y')+btn('Resolve NO',`resolve|${m.id}|NO`,'n')}</p>`).join(''))+card('Create market',field('mt','Title')+field('mc','Category')+field('mp','YES price','number','0.50')+field('me','Expiry date','date')+btn('Create market','create'))+card('Settings',[['min','Minimum deposit'],['minW','Minimum withdrawal'],['maxW','Maximum withdrawal'],['fee','Trading fee %']].map(([k,l])=>field('s_'+k,l,'number',db.set[k])).join('')+btn('Save settings','settings'))+card('Admin log',db.log.map(l=>`<p>${esc(l)}</p>`).join(''));
+ else out=card('Admins only','<p>Log out, then register the username <b>admin</b>.</p>');
+ $('#app').innerHTML=out;
+}
+let busy=false;
+document.addEventListener('click',async e=>{const a=e.target.closest?.('[data-a]')?.dataset.a||e.target.dataset.a;if(!a||busy)return;busy=true;const [n,...args]=a.split('|');try{db=JSON.parse(localStorage.getItem(KEY))||db}catch(x){}
+ try{await act[n](...args);save();render()}catch(x){toast(x.message)}busy=false});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;$('#list').innerHTML=tiles()}});
+addEventListener('hashchange',render);document.addEventListener('click',e=>{const d=$('#menu');if(d&&(!d.contains(e.target)||e.target.tagName==='A'))d.open=false});render();
+</script></body></html>
